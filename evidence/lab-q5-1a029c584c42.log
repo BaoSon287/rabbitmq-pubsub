@@ -1,0 +1,27 @@
+Q5 | RabbitMQ 4.4.2 | vhost=lab-q5-1a029c584c42
+A. Tắt chống trùng (--no-dedup)
+[tuition] READY tuition_queue
+CONFIRM fdda2097-fc40-4018-bcc1-ecc6eb19c780 | SV 23021685 | INT2208 | 3 tín chỉ
+[tuition] ACK fdda2097-fc40-4018-bcc1-ecc6eb19c780 | SV 23021685 | INT2208 +1.500.000 VNĐ | Tổng 1.500.000 VNĐ
+Đối chiếu 1 lượt gửi | tuition=1
+SQLite | SV 23021685 | 1500000 VNĐ
+CONFIRM fdda2097-fc40-4018-bcc1-ecc6eb19c780 | SV 23021685 | INT2208 | 3 tín chỉ
+[tuition] ACK fdda2097-fc40-4018-bcc1-ecc6eb19c780 | SV 23021685 | INT2208 +1.500.000 VNĐ | Tổng 3.000.000 VNĐ
+Đối chiếu 2 lượt gửi | tuition=2
+SQLite | SV 23021685 | 3000000 VNĐ
+STOP tuition (pid=15347)
+B. Bật chống trùng, SQLite sạch
+[tuition] READY tuition_queue
+CONFIRM fdda2097-fc40-4018-bcc1-ecc6eb19c780 | SV 23021685 | INT2208 | 3 tín chỉ
+[tuition] ACK fdda2097-fc40-4018-bcc1-ecc6eb19c780 | SV 23021685 | INT2208 +1.500.000 VNĐ | Tổng 1.500.000 VNĐ
+Đối chiếu 3 lượt gửi | tuition=3
+SQLite | SV 23021685 | 1500000 VNĐ
+STOP tuition (pid=15369)
+Khởi động lại, dùng lại SQLite của B
+[tuition] READY tuition_queue
+CONFIRM fdda2097-fc40-4018-bcc1-ecc6eb19c780 | SV 23021685 | INT2208 | 3 tín chỉ
+[tuition] ACK fdda2097-fc40-4018-bcc1-ecc6eb19c780 | SV 23021685 | INT2208 Bỏ qua thông báo trùng | Tổng 1.500.000 VNĐ
+Đối chiếu 4 lượt gửi | tuition=4
+SQLite | SV 23021685 | 1500000 VNĐ
+STOP tuition (pid=15375)
+Q5 PASS

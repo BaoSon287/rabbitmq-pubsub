@@ -1,0 +1,27 @@
+Q4 | RabbitMQ 4.4.2 | vhost=lab-q4-49ca703eb9c1
+[email] READY email_queue
+[tuition] READY tuition_queue
+[schedule] READY schedule_queue
+CONFIRM f02ebad8-34a6-4a01-ac62-576737dae7d5 | SV 23021685 | INT2210 | 4 tín chỉ
+[email] ACK f02ebad8-34a6-4a01-ac62-576737dae7d5 | Đã gửi email cho SV 23021685 đăng ký môn INT2210
+[schedule] ACK f02ebad8-34a6-4a01-ac62-576737dae7d5 | Thời khóa biểu SV 23021685 | INT2210
+[tuition] ACK f02ebad8-34a6-4a01-ac62-576737dae7d5 | SV 23021685 | INT2210 +2.000.000 VNĐ | Tổng 2.000.000 VNĐ
+Đối chiếu 1 lượt gửi | email=1 | tuition=1 | schedule=1
+[statistics] READY statistics_queue
+CONFIRM 681578fe-807b-4017-a2ff-c86b14310ded | SV 23021685 | INT2208 | 3 tín chỉ
+CONFIRM 0272fbaa-8f47-4ac8-8c4a-acdb2a54fd1d | SV SV02 | INT2208 | 3 tín chỉ
+[email] ACK 681578fe-807b-4017-a2ff-c86b14310ded | Đã gửi email cho SV 23021685 đăng ký môn INT2208
+[email] ACK 0272fbaa-8f47-4ac8-8c4a-acdb2a54fd1d | Đã gửi email cho SV SV02 đăng ký môn INT2208
+[schedule] ACK 681578fe-807b-4017-a2ff-c86b14310ded | Thời khóa biểu SV 23021685 | INT2210, INT2208
+[schedule] ACK 0272fbaa-8f47-4ac8-8c4a-acdb2a54fd1d | Thời khóa biểu SV SV02 | INT2208
+[statistics] ACK 681578fe-807b-4017-a2ff-c86b14310ded | Sĩ số INT2208 | 1 sinh viên
+[statistics] ACK 0272fbaa-8f47-4ac8-8c4a-acdb2a54fd1d | Sĩ số INT2208 | 2 sinh viên
+[tuition] ACK 681578fe-807b-4017-a2ff-c86b14310ded | SV 23021685 | INT2208 +1.500.000 VNĐ | Tổng 3.500.000 VNĐ
+[tuition] ACK 0272fbaa-8f47-4ac8-8c4a-acdb2a54fd1d | SV SV02 | INT2208 +1.500.000 VNĐ | Tổng 1.500.000 VNĐ
+Đối chiếu 3 lượt gửi | email=3 | tuition=3 | schedule=3
+Đối chiếu 2 lượt gửi | statistics=2
+STOP email (pid=25093)
+STOP tuition (pid=25108)
+STOP schedule (pid=25109)
+STOP statistics (pid=25113)
+Q4 PASS

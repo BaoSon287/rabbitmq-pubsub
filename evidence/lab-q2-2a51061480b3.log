@@ -1,0 +1,19 @@
+Q2 | RabbitMQ 4.4.2 | vhost=lab-q2-2a51061480b3
+[email] READY registration_shared_queue
+[tuition] READY registration_shared_queue
+[schedule] READY registration_shared_queue
+CONFIRM 37606672-113f-4f08-a1b5-c717db73b45a | SV 23021685 | INT2208 | 3 tín chỉ
+CONFIRM f542cee1-4fdb-4d77-9e04-33795806e649 | SV 23021685 | INT2204 | 3 tín chỉ
+CONFIRM 202f1fc1-b309-4fe2-9f08-423fb67ff7cd | SV 23021685 | INT2210 | 4 tín chỉ
+CONFIRM 639bfee7-eeae-4aa8-9b9b-d59beca72159 | SV 23021685 | MAT1093 | 3 tín chỉ
+CONFIRM 01872016-cca7-4351-95e3-057c9d6d9bd2 | SV 23021685 | ENG1001 | 2 tín chỉ
+[email] ACK 37606672-113f-4f08-a1b5-c717db73b45a | Đã gửi email cho SV 23021685 đăng ký môn INT2208
+[email] ACK 639bfee7-eeae-4aa8-9b9b-d59beca72159 | Đã gửi email cho SV 23021685 đăng ký môn MAT1093
+[schedule] ACK 202f1fc1-b309-4fe2-9f08-423fb67ff7cd | Thời khóa biểu SV 23021685 | INT2210
+[tuition] ACK f542cee1-4fdb-4d77-9e04-33795806e649 | SV 23021685 | INT2204 +1.500.000 VNĐ | Tổng 1.500.000 VNĐ
+[tuition] ACK 01872016-cca7-4351-95e3-057c9d6d9bd2 | SV 23021685 | ENG1001 +1.000.000 VNĐ | Tổng 2.500.000 VNĐ
+Đối chiếu 5 lượt gửi | email=2 | tuition=2 | schedule=1
+STOP email (pid=15310)
+STOP tuition (pid=15313)
+STOP schedule (pid=15314)
+Q2 PASS

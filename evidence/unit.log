@@ -1,0 +1,12 @@
+test_invalid_input (tests.test_unit.RegistrationTests.test_invalid_input) ... ok
+test_invalid_message_is_not_requeued (tests.test_unit.RegistrationTests.test_invalid_message_is_not_requeued) ... ok
+test_rollback_includes_event_id (tests.test_unit.RegistrationTests.test_rollback_includes_event_id) ... ok
+test_schedule_and_statistics (tests.test_unit.RegistrationTests.test_schedule_and_statistics) ... ok
+test_tuition_per_student (tests.test_unit.RegistrationTests.test_tuition_per_student) ... ok
+test_unprotected (tests.test_unit.RegistrationTests.test_unprotected) ... ok
+test_uuid_and_replay (tests.test_unit.RegistrationTests.test_uuid_and_replay) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.114s
+
+OK

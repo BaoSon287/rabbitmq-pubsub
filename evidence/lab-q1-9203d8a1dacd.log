@@ -1,0 +1,14 @@
+Q1 | RabbitMQ 4.4.2 | vhost=lab-q1-9203d8a1dacd
+[email] READY email_queue
+[tuition] READY tuition_queue
+[schedule] READY schedule_queue
+CONFIRM e6da284a-af57-41f0-9ee0-f86acef67f53 | SV 23021685 | INT2208 | 3 tín chỉ
+[email] ACK e6da284a-af57-41f0-9ee0-f86acef67f53 | Đã gửi email cho SV 23021685 đăng ký môn INT2208
+[schedule] ACK e6da284a-af57-41f0-9ee0-f86acef67f53 | Thời khóa biểu SV 23021685 | INT2208
+[tuition] ACK e6da284a-af57-41f0-9ee0-f86acef67f53 | SV 23021685 | INT2208 +1.500.000 VNĐ | Tổng 1.500.000 VNĐ
+Đối chiếu 1 lượt gửi | email=1 | tuition=1 | schedule=1
+SQLite | SV 23021685 | 1500000 VNĐ
+STOP email (pid=23662)
+STOP tuition (pid=23663)
+STOP schedule (pid=23664)
+Q1 PASS

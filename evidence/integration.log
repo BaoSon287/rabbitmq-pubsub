@@ -1,0 +1,158 @@
+test_competing_consumers (tests.test_integration.RabbitMQTests.test_competing_consumers) ... Q2 | RabbitMQ 4.4.2 | vhost=lab-q2-a317981060a3
+[email] READY registration_shared_queue
+[tuition] READY registration_shared_queue
+[schedule] READY registration_shared_queue
+CONFIRM d0995cac-ff4c-4795-988d-58ea8bb563a3 | SV 23021685 | INT2208 | 3 tín chỉ
+CONFIRM e26ec1c7-db5d-4be3-86a4-3baf7a4839d9 | SV 23021685 | INT2204 | 3 tín chỉ
+CONFIRM df4739f9-7d54-4b10-920d-9290748c8fdc | SV 23021685 | INT2210 | 4 tín chỉ
+CONFIRM 274f7bdc-79e3-4677-ac9d-0e85fd9ad4e9 | SV 23021685 | MAT1093 | 3 tín chỉ
+CONFIRM 4d7b1132-0bff-4a29-9587-7a0a797a3a98 | SV 23021685 | ENG1001 | 2 tín chỉ
+[email] ACK d0995cac-ff4c-4795-988d-58ea8bb563a3 | Đã gửi email cho SV 23021685 đăng ký môn INT2208
+[email] ACK 274f7bdc-79e3-4677-ac9d-0e85fd9ad4e9 | Đã gửi email cho SV 23021685 đăng ký môn MAT1093
+[schedule] ACK df4739f9-7d54-4b10-920d-9290748c8fdc | Thời khóa biểu SV 23021685 | INT2210
+[tuition] ACK e26ec1c7-db5d-4be3-86a4-3baf7a4839d9 | SV 23021685 | INT2204 +1.500.000 VNĐ | Tổng 1.500.000 VNĐ
+[tuition] ACK 4d7b1132-0bff-4a29-9587-7a0a797a3a98 | SV 23021685 | ENG1001 +1.000.000 VNĐ | Tổng 2.500.000 VNĐ
+Đối chiếu 5 lượt gửi | email=2 | tuition=2 | schedule=1
+STOP email (pid=15522)
+STOP tuition (pid=15523)
+STOP schedule (pid=15525)
+Q2 PASS
+ok
+test_duplicate_after_restart (tests.test_integration.RabbitMQTests.test_duplicate_after_restart) ... Q5 | RabbitMQ 4.4.2 | vhost=lab-q5-fd04d5753ddc
+A. Tắt chống trùng (--no-dedup)
+[tuition] READY tuition_queue
+CONFIRM 73adc977-87c8-4aca-94d5-24dc65d59506 | SV 23021685 | INT2208 | 3 tín chỉ
+[tuition] ACK 73adc977-87c8-4aca-94d5-24dc65d59506 | SV 23021685 | INT2208 +1.500.000 VNĐ | Tổng 1.500.000 VNĐ
+Đối chiếu 1 lượt gửi | tuition=1
+SQLite | SV 23021685 | 1500000 VNĐ
+CONFIRM 73adc977-87c8-4aca-94d5-24dc65d59506 | SV 23021685 | INT2208 | 3 tín chỉ
+[tuition] ACK 73adc977-87c8-4aca-94d5-24dc65d59506 | SV 23021685 | INT2208 +1.500.000 VNĐ | Tổng 3.000.000 VNĐ
+Đối chiếu 2 lượt gửi | tuition=2
+SQLite | SV 23021685 | 3000000 VNĐ
+STOP tuition (pid=15531)
+B. Bật chống trùng, SQLite sạch
+[tuition] READY tuition_queue
+CONFIRM 73adc977-87c8-4aca-94d5-24dc65d59506 | SV 23021685 | INT2208 | 3 tín chỉ
+[tuition] ACK 73adc977-87c8-4aca-94d5-24dc65d59506 | SV 23021685 | INT2208 +1.500.000 VNĐ | Tổng 1.500.000 VNĐ
+Đối chiếu 3 lượt gửi | tuition=3
+SQLite | SV 23021685 | 1500000 VNĐ
+STOP tuition (pid=15545)
+Khởi động lại, dùng lại SQLite của B
+[tuition] READY tuition_queue
+CONFIRM 73adc977-87c8-4aca-94d5-24dc65d59506 | SV 23021685 | INT2208 | 3 tín chỉ
+[tuition] ACK 73adc977-87c8-4aca-94d5-24dc65d59506 | SV 23021685 | INT2208 Bỏ qua thông báo trùng | Tổng 1.500.000 VNĐ
+Đối chiếu 4 lượt gửi | tuition=4
+SQLite | SV 23021685 | 1500000 VNĐ
+STOP tuition (pid=15549)
+Q5 PASS
+ok
+test_fanout (tests.test_integration.RabbitMQTests.test_fanout) ... Q1 | RabbitMQ 4.4.2 | vhost=lab-q1-ec7bcda34a69
+[email] READY email_queue
+[tuition] READY tuition_queue
+[schedule] READY schedule_queue
+CONFIRM 14598618-d472-442e-ac3e-2e2f1368216c | SV 23021685 | INT2208 | 3 tín chỉ
+[email] ACK 14598618-d472-442e-ac3e-2e2f1368216c | Đã gửi email cho SV 23021685 đăng ký môn INT2208
+[schedule] ACK 14598618-d472-442e-ac3e-2e2f1368216c | Thời khóa biểu SV 23021685 | INT2208
+[tuition] ACK 14598618-d472-442e-ac3e-2e2f1368216c | SV 23021685 | INT2208 +1.500.000 VNĐ | Tổng 1.500.000 VNĐ
+Đối chiếu 1 lượt gửi | email=1 | tuition=1 | schedule=1
+SQLite | SV 23021685 | 1500000 VNĐ
+STOP email (pid=15553)
+STOP tuition (pid=15556)
+STOP schedule (pid=15557)
+Q1 PASS
+ok
+test_new_subscriber (tests.test_integration.RabbitMQTests.test_new_subscriber) ... Q4 | RabbitMQ 4.4.2 | vhost=lab-q4-5faa318cbcc8
+[email] READY email_queue
+[tuition] READY tuition_queue
+[schedule] READY schedule_queue
+CONFIRM 92839820-b155-481b-95aa-7acc285548ec | SV 23021685 | INT2210 | 4 tín chỉ
+[email] ACK 92839820-b155-481b-95aa-7acc285548ec | Đã gửi email cho SV 23021685 đăng ký môn INT2210
+[schedule] ACK 92839820-b155-481b-95aa-7acc285548ec | Thời khóa biểu SV 23021685 | INT2210
+[tuition] ACK 92839820-b155-481b-95aa-7acc285548ec | SV 23021685 | INT2210 +2.000.000 VNĐ | Tổng 2.000.000 VNĐ
+Đối chiếu 1 lượt gửi | email=1 | tuition=1 | schedule=1
+[statistics] READY statistics_queue
+CONFIRM 6a97a348-3fcb-4d19-930f-fbad5adfe755 | SV 23021685 | INT2208 | 3 tín chỉ
+CONFIRM 5db22560-ab19-4f72-a4b1-30182d26b78d | SV SV02 | INT2208 | 3 tín chỉ
+[email] ACK 6a97a348-3fcb-4d19-930f-fbad5adfe755 | Đã gửi email cho SV 23021685 đăng ký môn INT2208
+[email] ACK 5db22560-ab19-4f72-a4b1-30182d26b78d | Đã gửi email cho SV SV02 đăng ký môn INT2208
+[schedule] ACK 6a97a348-3fcb-4d19-930f-fbad5adfe755 | Thời khóa biểu SV 23021685 | INT2210, INT2208
+[schedule] ACK 5db22560-ab19-4f72-a4b1-30182d26b78d | Thời khóa biểu SV SV02 | INT2208
+[statistics] ACK 6a97a348-3fcb-4d19-930f-fbad5adfe755 | Sĩ số INT2208 | 1 sinh viên
+[statistics] ACK 5db22560-ab19-4f72-a4b1-30182d26b78d | Sĩ số INT2208 | 2 sinh viên
+[tuition] ACK 6a97a348-3fcb-4d19-930f-fbad5adfe755 | SV 23021685 | INT2208 +1.500.000 VNĐ | Tổng 3.500.000 VNĐ
+[tuition] ACK 5db22560-ab19-4f72-a4b1-30182d26b78d | SV SV02 | INT2208 +1.500.000 VNĐ | Tổng 1.500.000 VNĐ
+Đối chiếu 3 lượt gửi | email=3 | tuition=3 | schedule=3
+Đối chiếu 2 lượt gửi | statistics=2
+STOP email (pid=15561)
+STOP tuition (pid=15562)
+STOP schedule (pid=15563)
+STOP statistics (pid=15566)
+Q4 PASS
+ok
+test_offline_and_late_binding (tests.test_integration.RabbitMQTests.test_offline_and_late_binding) ... Q3 | RabbitMQ 4.4.2 | vhost=lab-q3-87cc34d5c10d
+/Users/mac/Documents/GitHub/rabbitmq-pubsub/common.py:39: DeprecationWarning: BlockingConnection is deprecated and will be removed in Pika 2.0. Use Connection instead, which runs its own IOLoop on a background thread and provides a thread-safe blocking API that does not stall heartbeats on slow message processing. See https://pika.github.io/pika/latest/modules/adapters/thread_safe/
+  return pika.BlockingConnection(pika.ConnectionParameters(
+CONFIRM fc90b005-1420-4d09-b5b8-50094577c3cf | SV 23021685 | TEST-LATE | 1 tín chỉ
+Đối chứng fc90b005-1420-4d09-b5b8-50094577c3cf | email_queue nhận 1 | tuition_queue bind sau, Ready=0
+[email] READY email_queue
+[tuition] READY tuition_queue
+[schedule] READY schedule_queue
+STOP tuition (pid=15578)
+CONFIRM d3acd728-35aa-45da-a9fd-3b0ae9f82334 | SV 23021685 | INT2208 | 3 tín chỉ
+CONFIRM 02f0d33c-1b5c-447a-be91-8b817e1cdcf6 | SV 23021685 | INT2204 | 3 tín chỉ
+CONFIRM 9b0f2262-35ca-4fe8-a1a5-9f28dc76c2aa | SV 23021685 | INT2210 | 4 tín chỉ
+CONFIRM 6d7664bf-dd4b-4148-88ba-31799d08d3e6 | SV 23021685 | MAT1093 | 3 tín chỉ
+CONFIRM 243345b5-553a-4aa3-95cc-aebc0c548f92 | SV 23021685 | ENG1001 | 2 tín chỉ
+[email] ACK d3acd728-35aa-45da-a9fd-3b0ae9f82334 | Đã gửi email cho SV 23021685 đăng ký môn INT2208
+[email] ACK 02f0d33c-1b5c-447a-be91-8b817e1cdcf6 | Đã gửi email cho SV 23021685 đăng ký môn INT2204
+[email] ACK 9b0f2262-35ca-4fe8-a1a5-9f28dc76c2aa | Đã gửi email cho SV 23021685 đăng ký môn INT2210
+[email] ACK 6d7664bf-dd4b-4148-88ba-31799d08d3e6 | Đã gửi email cho SV 23021685 đăng ký môn MAT1093
+[email] ACK 243345b5-553a-4aa3-95cc-aebc0c548f92 | Đã gửi email cho SV 23021685 đăng ký môn ENG1001
+[schedule] ACK d3acd728-35aa-45da-a9fd-3b0ae9f82334 | Thời khóa biểu SV 23021685 | INT2208
+[schedule] ACK 02f0d33c-1b5c-447a-be91-8b817e1cdcf6 | Thời khóa biểu SV 23021685 | INT2208, INT2204
+[schedule] ACK 9b0f2262-35ca-4fe8-a1a5-9f28dc76c2aa | Thời khóa biểu SV 23021685 | INT2208, INT2204, INT2210
+[schedule] ACK 6d7664bf-dd4b-4148-88ba-31799d08d3e6 | Thời khóa biểu SV 23021685 | INT2208, INT2204, INT2210, MAT1093
+[schedule] ACK 243345b5-553a-4aa3-95cc-aebc0c548f92 | Thời khóa biểu SV 23021685 | INT2208, INT2204, INT2210, MAT1093, ENG1001
+Đối chiếu 5 lượt gửi | email=5 | schedule=5
+Management API | tuition_queue | Ready=5 Unacked=0 Consumers=0
+http://localhost:15672/#/queues/lab-q3-87cc34d5c10d/tuition_queue
+[tuition] READY tuition_queue
+[tuition] ACK d3acd728-35aa-45da-a9fd-3b0ae9f82334 | SV 23021685 | INT2208 +1.500.000 VNĐ | Tổng 1.500.000 VNĐ
+[tuition] ACK 02f0d33c-1b5c-447a-be91-8b817e1cdcf6 | SV 23021685 | INT2204 +1.500.000 VNĐ | Tổng 3.000.000 VNĐ
+[tuition] ACK 9b0f2262-35ca-4fe8-a1a5-9f28dc76c2aa | SV 23021685 | INT2210 +2.000.000 VNĐ | Tổng 5.000.000 VNĐ
+[tuition] ACK 6d7664bf-dd4b-4148-88ba-31799d08d3e6 | SV 23021685 | MAT1093 +1.500.000 VNĐ | Tổng 6.500.000 VNĐ
+[tuition] ACK 243345b5-553a-4aa3-95cc-aebc0c548f92 | SV 23021685 | ENG1001 +1.000.000 VNĐ | Tổng 7.500.000 VNĐ
+Đối chiếu 5 lượt gửi | email=5 | tuition=5 | schedule=5
+SQLite | SV 23021685 | 7500000 VNĐ
+STOP email (pid=15575)
+STOP schedule (pid=15579)
+STOP tuition (pid=15585)
+Q3 PASS
+ok
+test_publish_before_subscribers_and_reject_bad_json (tests.test_integration.RabbitMQTests.test_publish_before_subscribers_and_reject_bad_json) ... InvalidJSON | RabbitMQ 4.4.2 | vhost=lab-invalidjson-ef7ea1c6187b
+CONFIRM d8b759db-7a1c-47d8-b412-a79cdc51e1fb | SV 23021685 | INT2208 | 3 tín chỉ
+[email] READY email_queue
+[email] ACK d8b759db-7a1c-47d8-b412-a79cdc51e1fb | Đã gửi email cho SV 23021685 đăng ký môn INT2208
+[email] NACK bỏ tin lỗi: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+[tuition] READY tuition_queue
+[tuition] ACK d8b759db-7a1c-47d8-b412-a79cdc51e1fb | SV 23021685 | INT2208 +1.500.000 VNĐ | Tổng 1.500.000 VNĐ
+[tuition] NACK bỏ tin lỗi: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+[schedule] READY schedule_queue
+[schedule] ACK d8b759db-7a1c-47d8-b412-a79cdc51e1fb | Thời khóa biểu SV 23021685 | INT2208
+[schedule] NACK bỏ tin lỗi: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+CONFIRM 91cca385-c0fa-47b4-b21c-b965eb029034 | SV 23021685 | MAT1093 | 2 tín chỉ
+[email] ACK 91cca385-c0fa-47b4-b21c-b965eb029034 | Đã gửi email cho SV 23021685 đăng ký môn MAT1093
+[schedule] ACK 91cca385-c0fa-47b4-b21c-b965eb029034 | Thời khóa biểu SV 23021685 | INT2208, MAT1093
+[tuition] ACK 91cca385-c0fa-47b4-b21c-b965eb029034 | SV 23021685 | MAT1093 +1.000.000 VNĐ | Tổng 2.500.000 VNĐ
+Đối chiếu 2 lượt gửi | email=2 | tuition=2 | schedule=2
+SQLite | SV 23021685 | 2500000 VNĐ
+STOP email (pid=15590)
+STOP tuition (pid=15597)
+STOP schedule (pid=15598)
+InvalidJSON PASS
+ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 31.458s
+
+OK
